@@ -4,35 +4,33 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
+        ink: {
+          deepest: '#07080d',
+          bg: '#0b0d14',
+          card: '#11141c',
+          raised: '#1a1e28',
+          text: '#eef0f5',
+          secondary: '#a3a9b8',
+          muted: '#8d95a8',
+        },
+        signal: {
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+        },
         primary: {
           400: 'rgb(var(--color-primary-400) / <alpha-value>)',
           500: 'rgb(var(--color-primary-500) / <alpha-value>)',
           600: 'rgb(var(--color-primary-600) / <alpha-value>)',
           900: 'rgb(var(--color-primary-900) / <alpha-value>)',
         },
-        cyber: {
-          black: '#0a0a0a',
-          dark: '#0f172a',
-          gray: '#1e293b',
-          accent: '#8b5cf6',
-          text: '#e2e8f0',
-          muted: '#94a3b8',
-        },
       },
-      animation: {
-        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        glitch: 'glitch 1s linear infinite',
-      },
-      keyframes: {
-        glitch: {
-          '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
-          '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
-          '62%': { transform: 'translate(0,0) skew(5deg)' },
-        },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

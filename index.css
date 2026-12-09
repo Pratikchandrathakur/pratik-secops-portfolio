@@ -3,43 +3,64 @@
 @tailwind utilities;
 
 :root {
-  /* Default Emerald Values */
   --color-primary-400: 52 211 153;
   --color-primary-500: 16 185 129;
   --color-primary-600: 5 150 105;
   --color-primary-900: 6 78 59;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+html {
+  background-color: #0b0d14;
+  color: #eef0f5;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
 body {
-  background-color: #020617;
-  color: #e2e8f0;
+  background-color: #0b0d14;
+  color: #eef0f5;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
-.glass-panel {
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-.neon-border {
-  box-shadow: 0 0 5px theme('colors.primary.500'), 0 0 10px theme('colors.primary.500');
-}
+
 .terminal-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
+
 .terminal-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: #07080d;
 }
+
 .terminal-scrollbar::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #232836;
   border-radius: 3px;
 }
+
 .terminal-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: theme('colors.primary.500');
+  background: #3a4156;
 }
+
 ::selection {
-  background: theme('colors.primary.500');
-  color: #000;
+  background: rgba(52, 211, 153, 0.24);
+  color: #eef0f5;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeRise 380ms var(--ease-out) both;
 }

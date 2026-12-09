@@ -1,88 +1,106 @@
 import React, { useState, useEffect } from 'react';
-import { useTheme, Theme } from './ThemeContext';
+import { Menu, X } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
-    { name: 'About', href: '#about', num: '01' },
-    { name: 'Projects', href: '#projects', num: '02' },
-    { name: 'Certifications', href: '#certifications', num: '03' },
-    { name: 'Experience', href: '#experience', num: '04' },
-    { name: 'Contact', href: '#contact', num: '05' },
-  ];
-
-  const themes: { id: Theme; color: string }[] = [
-    { id: 'emerald', color: '#10b981' },
-    { id: 'violet', color: '#8b5cf6' },
-    { id: 'blue', color: '#3b82f6' },
-    { id: 'red', color: '#ef4444' },
-    { id: 'amber', color: '#f59e0b' },
+    { name: 'About', href: '#about' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Certifications', href: '#certifications' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-slate-950/80 backdrop-blur-md border-b border-slate-800 py-3 lg:py-4' : 'bg-transparent py-4 lg:py-6'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
-        {/* Logo Section */}
-        <a href="#" className="text-xl font-bold tracking-tighter flex items-center gap-2 group shrink-0">
-          <div className="w-8 h-8 bg-primary-500 rounded-sm flex items-center justify-center text-slate-950 font-mono font-bold group-hover:rotate-12 transition-transform">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-150 ease-out ${
+        scrolled || mobileOpen
+          ? 'bg-ink-bg/90 backdrop-blur-md border-b border-[#eef0f5]/[0.08]'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a
+          href="#"
+          className="flex items-center gap-3 text-ink-text hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50 rounded-md"
+        >
+          <span className="w-7 h-7 rounded-md bg-ink-card border border-[#eef0f5]/[0.1] flex items-center justify-center font-mono text-xs font-medium text-ink-text">
             P
-          </div>
-          <span className="hidden sm:block text-slate-200 group-hover:text-primary-400 transition-colors">Pratik</span>
+          </span>
+          <span className="text-[15px] font-medium tracking-[-0.01em]">
+            Pratik Chandra Thakur
+          </span>
         </a>
 
-        {/* Right Section */}
-        <div className="flex items-center gap-2 md:gap-4 lg:gap-8">
-          {/* Navigation Items - Hidden on Mobile, visible on tablet+ with adaptive spacing/sizing */}
-          <ul className="hidden md:flex gap-3 lg:gap-8 items-center">
+        <div className="hidden md:flex items-center gap-6">
+          <ul className="flex items-center gap-6">
             {navItems.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-xs lg:text-sm font-mono text-slate-400 hover:text-primary-400 transition-colors flex gap-1 lg:gap-2 items-center">
-                  <span className="text-primary-500 hidden lg:inline">{item.num}.</span>
+                <a
+                  href={item.href}
+                  className="text-sm text-ink-secondary hover:text-ink-text transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50 rounded px-1 py-1"
+                >
                   {item.name}
                 </a>
               </li>
             ))}
           </ul>
-          
-          {/* Theme Switcher */}
-          <div className="flex gap-1.5 lg:gap-2 bg-slate-900/50 p-1 rounded-full border border-slate-800 shrink-0">
-            {themes.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setTheme(t.id)}
-                className={`w-3 h-3 lg:w-4 lg:h-4 rounded-full transition-all ${
-                  theme === t.id ? 'scale-110 ring-2 ring-white ring-opacity-50' : 'hover:scale-110 opacity-70 hover:opacity-100'
-                }`}
-                style={{ backgroundColor: t.color }}
-                title={`${t.id} theme`}
-              />
-            ))}
-          </div>
 
-          {/* Connect Button - Hidden on mobile, visible on tablet+ */}
-          <a 
-            href="https://www.linkedin.com/in/pratikchandrathakur/" 
-            target="_blank" 
-            rel="noreferrer" 
-            className="hidden md:block px-3 py-1.5 lg:px-4 lg:py-2 border border-primary-500/30 text-primary-400 text-xs lg:text-sm font-mono rounded hover:bg-primary-500/10 transition-all shrink-0"
+          <a
+            href="/Pratik_Chandra_Thakur_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-9 px-4 rounded-lg bg-ink-raised border border-[#eef0f5]/[0.08] text-sm font-medium text-ink-text hover:bg-[#222735] transition-colors duration-150 inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50"
           >
-            Connect
+            Resume
           </a>
         </div>
-      </div>
-    </nav>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden h-9 w-9 rounded-lg bg-ink-card border border-[#eef0f5]/[0.08] flex items-center justify-center text-ink-secondary hover:text-ink-text transition-colors duration-150"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="w-4 h-4" strokeWidth={1.5} /> : <Menu className="w-4 h-4" strokeWidth={1.5} />}
+        </button>
+      </nav>
+
+      {mobileOpen && (
+        <div className="md:hidden border-t border-[#eef0f5]/[0.08] bg-ink-bg px-6 py-4 space-y-1">
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block h-10 leading-10 text-sm text-ink-secondary hover:text-ink-text transition-colors duration-150"
+            >
+              {item.name}
+            </a>
+          ))}
+          <div className="pt-2">
+            <a
+              href="/Pratik_Chandra_Thakur_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="h-10 px-4 rounded-lg bg-ink-raised border border-[#eef0f5]/[0.08] text-sm font-medium text-ink-text inline-flex items-center"
+            >
+              Resume
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

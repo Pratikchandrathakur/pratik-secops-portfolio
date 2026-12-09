@@ -1,59 +1,100 @@
-import React from 'react';
-import { Mail, Linkedin, Github, Terminal } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Linkedin, Github, Shield, BookOpen, Copy, Check } from 'lucide-react';
 import { SOCIAL_LINKS } from '../constants';
 
+const EMAIL = 'pratikchandrathakur@gmail.com';
+
 const Contact: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const renderIcon = (icon: string) => {
+    switch (icon) {
+      case 'linkedin':
+        return <Linkedin className="w-4 h-4" strokeWidth={1.5} />;
+      case 'github':
+        return <Github className="w-4 h-4" strokeWidth={1.5} />;
+      case 'shield':
+        return <Shield className="w-4 h-4" strokeWidth={1.5} />;
+      case 'book':
+        return <BookOpen className="w-4 h-4" strokeWidth={1.5} />;
+      default:
+        return <Mail className="w-4 h-4" strokeWidth={1.5} />;
+    }
+  };
+
   return (
-    <section id="contact" className="py-24 px-4 bg-gradient-to-b from-slate-950 to-black border-t border-slate-900">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-6 text-slate-100">
-          <span className="text-primary-500 font-mono text-xl block mb-2">05. Initialize Handshake</span>
-          Let's Secure the Future
-        </h2>
-        
-        <p className="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
-          Whether you have a question about my security research, want to discuss a vulnerability, or just want to say hi, my inbox is always open.
-        </p>
+    <footer id="contact" className="py-20 px-6 bg-ink-deepest">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-14">
+          <h2 className="text-[28px] md:text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-text mb-3">
+            Get in touch
+          </h2>
+          <p className="text-base leading-relaxed text-ink-secondary mb-8">
+            Open to SOC Analyst and Detection Engineering roles, or conversations about SIEM tuning, adversary emulation, and security automation.
+          </p>
 
-        <a 
-          href="mailto:pratikchandrathakur@gmail.com"
-          className="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-primary-400 border border-primary-500/20 hover:border-primary-500 hover:bg-primary-500/10 rounded font-mono text-lg transition-all duration-300 group"
-        >
-          <Mail className="w-5 h-5 group-hover:animate-bounce" />
-          pratikchandrathakur@gmail.com
-        </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="h-11 px-5 rounded-lg bg-ink-text text-ink-bg text-sm font-medium inline-flex items-center gap-2 hover:bg-white active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out"
+            >
+              <Mail className="w-4 h-4" strokeWidth={1.5} />
+              <span>{EMAIL}</span>
+            </a>
 
-        <div className="mt-16 pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="font-mono text-xs text-slate-600">
-            <span className="text-primary-900">root@system:~$</span> ./logout
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="h-11 px-4 rounded-lg bg-ink-card border border-[#eef0f5]/[0.08] text-sm font-medium text-ink-secondary hover:text-ink-text hover:bg-ink-raised transition-colors duration-150 inline-flex items-center gap-2"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-signal-400" strokeWidth={1.5} />
+                  <span className="text-ink-text">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Copy email</span>
+                </>
+              )}
+            </button>
           </div>
-          
-          <div className="flex gap-6">
-            {SOCIAL_LINKS.map(link => (
-                <a 
+        </div>
+
+        <div className="pt-8 border-t border-[#eef0f5]/[0.08] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="text-xs text-ink-muted">
+            © {new Date().getFullYear()} Pratik Chandra Thakur
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            {SOCIAL_LINKS.map((link) => (
+              <a
                 key={link.platform}
                 href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-500 hover:text-primary-400 transition-colors"
+                target={link.platform === 'Email' ? undefined : '_blank'}
+                rel={link.platform === 'Email' ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink-text transition-colors duration-150"
                 aria-label={link.platform}
-                >
-                    {/* Reusing simplified icons logic or importing lucide icons */}
-                    {link.icon === 'linkedin' && <Linkedin className="w-5 h-5" />}
-                    {link.icon === 'github' && <Github className="w-5 h-5" />}
-                    {link.icon === 'shield' && <div className="font-bold font-mono text-sm border border-current rounded px-1">THM</div>}
-                    {link.icon === 'book' && <Terminal className="w-5 h-5" />}
-                    {link.icon === 'mail' && <Mail className="w-5 h-5" />}
-                </a>
+              >
+                {renderIcon(link.icon)}
+                <span>{link.platform}</span>
+              </a>
             ))}
-          </div>
-
-          <div className="text-slate-600 text-sm">
-            © {new Date().getFullYear()} Pratik Chandra Thakur
           </div>
         </div>
       </div>
-    </section>
+    </footer>
   );
 };
 

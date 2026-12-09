@@ -14,7 +14,6 @@ const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
-    // Handle URL changes
     const handlePopState = () => setCurrentPath(window.location.pathname);
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -28,26 +27,13 @@ const App: React.FC = () => {
 
   const isADApp = currentPath === '/ad-flowchart';
 
-  useEffect(() => {
-    if (!isADApp) {
-      console.log(
-        "%c HELLO FELLOW HACKER ",
-        "background: #10b981; color: #000; font-size: 24px; font-weight: bold; padding: 10px;"
-      );
-      console.log(
-        "%c Nothing to exploit here. Want to talk detections? pratikchandrathakur@gmail.com ",
-        "color: #10b981; font-family: monospace; font-size: 14px;"
-      );
-    }
-  }, [isADApp]);
-
   return (
     <DataProvider>
       <ThemeProvider>
         {isADApp ? (
           <ADFlowchart />
         ) : (
-          <div className="bg-slate-950 min-h-screen text-slate-200 selection:bg-primary-500/30 selection:text-primary-200">
+          <div className="bg-ink-bg min-h-screen text-ink-text font-sans">
             <Navbar />
             <main>
               <Hero />
@@ -57,9 +43,6 @@ const App: React.FC = () => {
               <Experience />
               <Contact />
             </main>
-            
-            {/* Decorative background grid fixed */}
-            <div className="fixed inset-0 z-[-1] bg-[url('/noise.svg')] opacity-20 pointer-events-none"></div>
           </div>
         )}
       </ThemeProvider>

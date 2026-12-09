@@ -1,146 +1,129 @@
-import React, { useEffect, useRef } from 'react';
-import { Terminal as TerminalIcon, Shield, ChevronDown, Download } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Download, Github, Linkedin, Mail, Shield, BookOpen } from 'lucide-react';
 import { SOCIAL_LINKS } from '../constants';
-import { useTheme } from './ThemeContext';
 
 const Hero: React.FC = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { currentColors } = useTheme();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const particles: { x: number; y: number; size: number; speedY: number; opacity: number }[] = [];
-    const particleCount = 100;
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2 + 0.5,
-        speedY: Math.random() * 0.5 + 0.1,
-        opacity: Math.random() * 0.5 + 0.1,
-      });
+  const renderSocialIcon = (icon: string) => {
+    switch (icon) {
+      case 'linkedin':
+        return <Linkedin className="w-4 h-4" strokeWidth={1.5} />;
+      case 'github':
+        return <Github className="w-4 h-4" strokeWidth={1.5} />;
+      case 'shield':
+        return <Shield className="w-4 h-4" strokeWidth={1.5} />;
+      case 'book':
+        return <BookOpen className="w-4 h-4" strokeWidth={1.5} />;
+      default:
+        return <Mail className="w-4 h-4" strokeWidth={1.5} />;
     }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      particles.forEach((p) => {
-        p.y -= p.speedY;
-        if (p.y < 0) p.y = canvas.height;
-        
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        // Use the current theme's 500 shade for particles
-        ctx.fillStyle = `rgba(${currentColors[500].split(' ').join(',')}, ${p.opacity})`; 
-        ctx.fill();
-      });
-
-      // Draw grid
-      ctx.strokeStyle = `rgba(${currentColors[500].split(' ').join(',')}, 0.03)`;
-      ctx.lineWidth = 1;
-      const gridSize = 50;
-      
-      for(let x = 0; x <= canvas.width; x += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
-      for(let y = 0; y <= canvas.height; y += gridSize) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
-      }
-
-      requestAnimationFrame(animate);
-    };
-
-    const animationId = requestAnimationFrame(animate);
-
-    const handleResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-        window.removeEventListener('resize', handleResize);
-        cancelAnimationFrame(animationId);
-    };
-  }, [currentColors]); // Re-run effect when theme colors change
-
+  };
 
   return (
-    <section className="relative h-screen flex flex-col justify-center items-center overflow-hidden">
-      <canvas ref={canvasRef} className="absolute inset-0 z-0 opacity-60" />
-      
-      <div className="z-10 text-center px-4 max-w-5xl w-full">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-mono tracking-widest mb-6 animate-pulse-slow">
-          <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
-          SYSTEM ONLINE // OPEN TO SOC & DETECTION ROLES
-        </div>
-        
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-primary-100 to-slate-400">
-          PRATIK CHANDRA THAKUR
-        </h1>
-        
-        <div className="text-xl md:text-2xl text-slate-400 font-mono mb-8 h-8 md:h-10 flex justify-center items-center gap-4">
-          <span className="text-primary-500">{`>`}</span>
-          <span className="typewriter">SOC Analyst && Detection Engineer</span>
-          <span className="animate-pulse text-primary-500">_</span>
-        </div>
+    <section className="pt-24 pb-16 md:pt-32 md:pb-20 px-6 border-b border-[#eef0f5]/[0.08]">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left column: clear identity, value prop, and two actions */}
+        <div className="lg:col-span-6 animate-enter">
+          <div className="inline-flex items-center gap-2.5 text-sm text-ink-secondary mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-signal-400 shrink-0" aria-hidden="true" />
+            <span>Security Solution Lead at CyberAlert Nepal</span>
+          </div>
 
-        <p className="max-w-2xl mx-auto text-slate-400 mb-10 leading-relaxed text-lg">
-          Security Solution Lead at CyberAlert Nepal. I triage alerts, write and tune SIEM detections, prove them with adversary emulation, and build tools that automate the repetitive parts of security.
-        </p>
+          <h1 className="text-[38px] sm:text-[48px] lg:text-[56px] font-medium leading-[1.06] tracking-[-0.03em] text-ink-text mb-6">
+            SOC triage, SIEM detection engineering, and adversary emulation
+          </h1>
 
-        <div className="flex flex-col md:flex-row gap-4 justify-center items-center mb-12">
-          {/* Link restored to #projects now that the section exists */}
-          <a href="#projects" className="group relative px-8 py-3 bg-primary-600 hover:bg-primary-500 text-white font-mono rounded-sm transition-all overflow-hidden">
-            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-            <span className="flex items-center gap-2">
-              <Shield className="w-4 h-4" />
-              INITIATE PROTOCOLS
-            </span>
-          </a>
-          
-          <a href="/Pratik_Chandra_Thakur_Resume.pdf" download="Pratik_Chandra_Thakur_Resume.pdf" className="px-8 py-3 border border-slate-700 hover:border-primary-500/50 hover:text-primary-400 text-slate-300 font-mono rounded-sm transition-all flex items-center gap-2 bg-slate-900/50 backdrop-blur-sm">
-            <Download className="w-4 h-4" />
-            DOWNLOAD_RESUME.pdf
-          </a>
-        </div>
+          <p className="text-[18px] leading-[1.6] text-ink-secondary max-w-[36rem] mb-8">
+            I monitor alerts, write and tune Wazuh, Elastic, Splunk, and Sentinel rules, validate them against real attack techniques in the lab, and automate repetitive security workflows.
+          </p>
 
-        <div className="flex gap-6 justify-center">
-          {SOCIAL_LINKS.map((link) => (
-            <a 
-              key={link.platform}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-500 hover:text-primary-400 transition-colors transform hover:-translate-y-1"
+          <div className="flex flex-wrap items-center gap-3 mb-10">
+            <a
+              href="#projects"
+              className="h-11 px-5 rounded-lg bg-ink-text text-ink-bg text-sm font-medium inline-flex items-center gap-2 hover:bg-white active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50"
             >
-              {/* Simple icons mapping */}
-              {link.icon === 'linkedin' && <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>}
-              {link.icon === 'github' && <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>}
-              {link.icon === 'shield' && <Shield className="w-6 h-6" />}
-              {link.icon === 'book' && <TerminalIcon className="w-6 h-6" />}
-              {link.icon === 'mail' && <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>}
+              <span>View projects</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </a>
-          ))}
-        </div>
-      </div>
 
-      <div className="absolute bottom-10 animate-bounce">
-        <ChevronDown className="w-6 h-6 text-primary-500/50" />
+            <a
+              href="/Pratik_Chandra_Thakur_Resume.pdf"
+              download="Pratik_Chandra_Thakur_Resume.pdf"
+              className="h-11 px-5 rounded-lg bg-ink-raised border border-[#eef0f5]/[0.08] text-ink-text text-sm font-medium inline-flex items-center gap-2 hover:bg-[#222735] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50"
+            >
+              <Download className="w-4 h-4 text-ink-secondary" strokeWidth={1.5} />
+              <span>Download resume</span>
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.platform}
+                href={link.url}
+                target={link.platform === 'Email' ? undefined : '_blank'}
+                rel={link.platform === 'Email' ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center gap-2 text-[13px] text-ink-muted hover:text-ink-text transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-400/50 rounded"
+              >
+                {renderSocialIcon(link.icon)}
+                <span>{link.platform}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Right column: real detection rule & baseline telemetry moment */}
+        <div className="lg:col-span-6 animate-enter" style={{ animationDelay: '60ms' }}>
+          <div className="rounded-2xl bg-ink-card border border-[#eef0f5]/[0.08] p-2">
+            <div className="rounded-xl bg-ink-deepest border border-[#eef0f5]/[0.06] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#eef0f5]/[0.08] flex items-center justify-between">
+                <span className="font-mono text-xs text-ink-secondary">
+                  wazuh-rules/sysmon_lsass.xml
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary">
+                  <span className="w-1.5 h-1.5 rounded-full bg-signal-400" aria-hidden="true" />
+                  Validated
+                </span>
+              </div>
+
+              <div className="p-4 font-mono text-xs leading-relaxed text-ink-secondary overflow-x-auto whitespace-nowrap">
+                <div className="text-ink-muted">&lt;rule id="100412" level="12"&gt;</div>
+                <div className="pl-4">
+                  &lt;if_sid&gt;<span className="text-ink-text">61612</span>&lt;/if_sid&gt;
+                </div>
+                <div className="pl-4">
+                  &lt;field name="win.eventdata.targetImage"&gt;
+                  <span className="text-signal-400">lsass.exe$</span>&lt;/field&gt;
+                </div>
+                <div className="pl-4">
+                  &lt;field name="win.eventdata.callTrace"&gt;
+                  <span className="text-signal-400">comsvcs.dll</span>&lt;/field&gt;
+                </div>
+                <div className="pl-4">
+                  &lt;mitre&gt;&lt;id&gt;<span className="text-ink-text">T1003.001</span>&lt;/id&gt;&lt;/mitre&gt;
+                </div>
+                <div className="pl-4">
+                  &lt;description&gt;<span className="text-ink-text">LSASS memory dump via comsvcs.dll</span>&lt;/description&gt;
+                </div>
+                <div className="text-ink-muted">&lt;/rule&gt;</div>
+              </div>
+
+              <div className="grid grid-cols-3 border-t border-[#eef0f5]/[0.08] divide-x divide-[#eef0f5]/[0.08] bg-ink-card/50">
+                <div className="p-4">
+                  <div className="text-xs text-ink-muted mb-1">Emulation catch</div>
+                  <div className="font-mono text-lg font-medium text-ink-text tabular-nums">100%</div>
+                </div>
+                <div className="p-4">
+                  <div className="text-xs text-ink-muted mb-1">False positives</div>
+                  <div className="font-mono text-lg font-medium text-signal-400 tabular-nums">0</div>
+                </div>
+                <div className="p-4">
+                  <div className="text-xs text-ink-muted mb-1">Baseline window</div>
+                  <div className="font-mono text-lg font-medium text-ink-text tabular-nums">48h</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

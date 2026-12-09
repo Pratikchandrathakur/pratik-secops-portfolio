@@ -1,6 +1,7 @@
 import React from 'react';
 import { useData } from '../contexts/DataContext';
-import { Github, Code, Terminal, Activity, Lock, ExternalLink, Play } from 'lucide-react';
+import { Github, Play, ArrowUpRight } from 'lucide-react';
+import { Project } from '../types';
 
 interface ProjectsProps {
   onLaunchApp?: (appId: string) => void;
@@ -8,93 +9,106 @@ interface ProjectsProps {
 
 const Projects: React.FC<ProjectsProps> = ({ onLaunchApp }) => {
   const { projects } = useData();
+  const featured = projects.slice(0, 2);
+  const secondary = projects.slice(2);
 
-  return (
-    <section id="projects" className="py-24 px-4 bg-slate-950">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold flex items-center gap-3 mb-4">
-            <span className="text-primary-500 font-mono">02.</span>
-            Security Engineering & Research
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-lg">
-            Detection pipelines, SOC automation and the labs I use to prove my rules actually fire.
+  const renderCard = (project: Project, isFeatured: boolean) => {
+    const isInProgress = project.status === 'In Development';
+
+    return (
+      <article
+        key={project.id}
+        className={`flex flex-col h-full bg-ink-card border border-[#eef0f5]/[0.08] rounded-2xl p-6 hover:border-[#eef0f5]/[0.16] transition-colors duration-150 ease-out ${
+          isFeatured ? 'justify-between' : ''
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-4 mb-4">
+            <div className="flex items-center gap-2 text-xs text-ink-muted font-mono">
+              <span
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  isInProgress ? 'bg-amber-400' : 'bg-signal-400'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{project.category || project.status}</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 px-2.5 rounded-md bg-ink-raised border border-[#eef0f5]/[0.08] text-xs font-mono text-ink-secondary hover:text-ink-text transition-colors duration-150 inline-flex items-center gap-1.5"
+                  aria-label={`${project.title} GitHub repository`}
+                >
+                  <Github className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>Code</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-ink-muted" strokeWidth={1.5} />
+                </a>
+              )}
+              {project.demoUrl && onLaunchApp && (
+                <button
+                  type="button"
+                  onClick={() => onLaunchApp(project.demoUrl!)}
+                  className="h-8 px-3 rounded-md bg-ink-text text-ink-bg text-xs font-medium hover:bg-white transition-colors duration-150 inline-flex items-center gap-1.5"
+                >
+                  <Play className="w-3 h-3 fill-current" strokeWidth={1.5} />
+                  <span>Open demo</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <h3 className={`${isFeatured ? 'text-xl' : 'text-lg'} font-medium text-ink-text leading-snug mb-3`}>
+            {project.title}
+          </h3>
+
+          <p className="text-sm leading-relaxed text-ink-secondary mb-6">
+            {project.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div 
-              key={project.id}
-              className="group flex flex-col h-full bg-slate-900/40 border border-slate-800 rounded-lg overflow-hidden hover:border-primary-500/50 hover:shadow-[0_0_30px_-5px_theme('colors.primary.500')] hover:shadow-primary-500/10 transition-all duration-300"
-            >
-              <div className="bg-slate-900/80 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
-                <div className="flex gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-500/50 group-hover:bg-red-500 transition-colors" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50 group-hover:bg-yellow-500 transition-colors" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500/50 group-hover:bg-green-500 transition-colors" />
-                </div>
-                <div className="flex gap-2 text-slate-500">
-                  {project.status === 'In Development' && <Activity className="w-4 h-4 animate-pulse text-amber-500" />}
-                  {project.status === 'Research Phase' && <Lock className="w-4 h-4 text-primary-500" />}
-                </div>
-              </div>
+        <div className="pt-4 border-t border-[#eef0f5]/[0.06] flex flex-col gap-3">
+          <div className="flex flex-wrap gap-1.5">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-0.5 text-xs font-mono rounded bg-ink-deepest text-ink-secondary border border-[#eef0f5]/[0.06]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
 
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex justify-between items-start mb-4">
-                  <div className="p-2 bg-slate-800 rounded text-primary-400 group-hover:text-white group-hover:bg-primary-600 transition-colors">
-                    {project.id === 'proj-1' ? <Activity className="w-6 h-6" /> : 
-                     project.id === 'proj-2' ? <Terminal className="w-6 h-6" /> : 
-                     <Code className="w-6 h-6" />}
-                  </div>
-                  <div className="flex gap-3">
-                    {project.repoUrl && (
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-primary-400 transition-colors">
-                        <Github className="w-5 h-5" />
-                      </a>
-                    )}
-                    {project.demoUrl && onLaunchApp && (
-                      <button 
-                        onClick={() => onLaunchApp(project.demoUrl!)}
-                        className="text-primary-400 hover:text-primary-300 transition-colors flex items-center gap-1 bg-primary-500/10 px-2 py-1 rounded text-xs border border-primary-500/20"
-                      >
-                        <Play className="w-3 h-3 fill-current" /> DEMO
-                      </button>
-                    )}
-                  </div>
-                </div>
+          <div className="flex items-center justify-between text-xs font-mono text-ink-muted">
+            <span>{isInProgress ? 'In development' : project.status}</span>
+            {project.repoNote && <span>{project.repoNote}</span>}
+          </div>
+        </div>
+      </article>
+    );
+  };
 
-                <h3 className="text-xl font-bold text-slate-100 mb-3 group-hover:text-primary-400 transition-colors">
-                  {project.title}
-                </h3>
-                
-                <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                  {project.description}
-                </p>
+  return (
+    <section id="projects" className="py-20 md:py-24 px-6 border-b border-[#eef0f5]/[0.08]">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-12">
+          <h2 className="text-[28px] md:text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-ink-text mb-3">
+            Security engineering and research
+          </h2>
+          <p className="text-base leading-relaxed text-ink-secondary">
+            Detection pipelines, SOC automation, and the labs I use to prove rules fire reliably.
+          </p>
+        </div>
 
-                <div>
-                   <div className="text-xs font-mono text-slate-500 mb-2 uppercase tracking-wide">Tech Stack</div>
-                   <div className="flex flex-wrap gap-2">
-                    {project.techStack.map(tech => (
-                      <span key={tech} className="px-2 py-1 text-xs font-mono rounded bg-slate-800/50 text-slate-300 border border-slate-700/50">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          {featured.map((project) => renderCard(project, true))}
+        </div>
 
-              <div className="bg-slate-950 py-2 px-6 border-t border-slate-800/50 flex justify-between items-center text-xs font-mono">
-                <span className={`${
-                  project.status === 'In Development' ? 'text-amber-400' : 
-                  project.status === 'Research Phase' ? 'text-primary-400' : 'text-green-400'
-                }`}>
-                  {project.status.toUpperCase()}
-                </span>
-                <span className="text-slate-500">{project.repoNote ?? project.category ?? ''}</span>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {secondary.map((project) => renderCard(project, false))}
         </div>
       </div>
     </section>
