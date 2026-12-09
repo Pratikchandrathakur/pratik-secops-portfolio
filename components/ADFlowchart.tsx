@@ -205,7 +205,7 @@ const ADFlowchart: React.FC = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 p-6 md:p-10 flex flex-col items-center justify-center overflow-y-auto bg-[url('https://grainy-gradients.vercel.app/noise.svg')]">
+      <div className="flex-1 p-6 md:p-10 flex flex-col items-center justify-center overflow-y-auto bg-[url('/noise.svg')]">
         
         {/* Active Node Hero */}
         <div className="text-center mb-12 max-w-2xl animate-fade-in-up">

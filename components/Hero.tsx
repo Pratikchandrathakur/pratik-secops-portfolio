@@ -78,13 +78,6 @@ const Hero: React.FC = () => {
     };
   }, [currentColors]); // Re-run effect when theme colors change
 
-  const handleResumeDownload = () => {
-    // In a real app, this would link to a PDF file
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = 'Pratik_Chandra_Thakur_Resume.pdf';
-    alert("Resume download simulation: File would be served here.");
-  };
 
   return (
     <section className="relative h-screen flex flex-col justify-center items-center overflow-hidden">
@@ -93,7 +86,7 @@ const Hero: React.FC = () => {
       <div className="z-10 text-center px-4 max-w-5xl w-full">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-mono tracking-widest mb-6 animate-pulse-slow">
           <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
-          SYSTEM ONLINE // THREAT LEVEL: ZERO
+          SYSTEM ONLINE // OPEN TO SOC & DETECTION ROLES
         </div>
         
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-primary-100 to-slate-400">
@@ -102,12 +95,12 @@ const Hero: React.FC = () => {
         
         <div className="text-xl md:text-2xl text-slate-400 font-mono mb-8 h-8 md:h-10 flex justify-center items-center gap-4">
           <span className="text-primary-500">{`>`}</span>
-          <span className="typewriter">Security Analyst && Full Stack Developer</span>
+          <span className="typewriter">SOC Analyst && Detection Engineer</span>
           <span className="animate-pulse text-primary-500">_</span>
         </div>
 
         <p className="max-w-2xl mx-auto text-slate-400 mb-10 leading-relaxed text-lg">
-          Developing Securely. Analyzing Deeply. Bridging the gap between secure infrastructure and user-centric application development.
+          Security Solution Lead at CyberAlert Nepal. I triage alerts, write and tune SIEM detections, prove them with adversary emulation, and build tools that automate the repetitive parts of security.
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 justify-center items-center mb-12">
@@ -120,10 +113,10 @@ const Hero: React.FC = () => {
             </span>
           </a>
           
-          <button onClick={handleResumeDownload} className="px-8 py-3 border border-slate-700 hover:border-primary-500/50 hover:text-primary-400 text-slate-300 font-mono rounded-sm transition-all flex items-center gap-2 bg-slate-900/50 backdrop-blur-sm">
+          <a href="/Pratik_Chandra_Thakur_Resume.pdf" download="Pratik_Chandra_Thakur_Resume.pdf" className="px-8 py-3 border border-slate-700 hover:border-primary-500/50 hover:text-primary-400 text-slate-300 font-mono rounded-sm transition-all flex items-center gap-2 bg-slate-900/50 backdrop-blur-sm">
             <Download className="w-4 h-4" />
             DOWNLOAD_RESUME.pdf
-          </button>
+          </a>
         </div>
 
         <div className="flex gap-6 justify-center">

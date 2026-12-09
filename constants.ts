@@ -1,4 +1,4 @@
-import { Category, Certification, Experience, SocialLink, Project } from './types';
+import { Category, Certification, Experience, SocialLink, Project, SkillGroup } from './types';
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/pratikchandrathakur/', icon: 'linkedin' },
@@ -12,28 +12,36 @@ export const EXPERIENCE_DATA: Experience[] = [
   {
     id: 'exp1',
     role: 'Security Solution Lead',
-    company: 'CyberAlertNepal',
-    period: 'Dec 2025 - Present',
+    company: 'CyberAlert Nepal · Lalitpur',
+    period: 'Nov 2025 - Present',
     description: [
-      'Monitor and analyze security alerts and events to detect potential threats.',
-      'Contribute to incident response efforts and disaster recovery planning.',
-      'Apply best practices in network security to protect organizational assets.',
-      'Collaborate with cross-functional teams to ensure security compliance.'
+      'Authored SOC SOPs covering threat modelling, detection hypothesis generation, rule validation and audit reporting; defined escalation paths to technical leadership.',
+      'Quality-reviewed security assessment reports and prioritised remediation registers so web and infrastructure findings were evidence-based and actionable for engineering owners.',
+      'Delivered security awareness briefings and clinics reaching 300+ participants on phishing defence, credential hygiene, access control and incident reporting.'
     ],
-    skills: ['SIEM', 'Incident Response', 'Network Security', 'Compliance']
+    skills: ['SOC Processes', 'Escalation SOPs', 'Detection Validation', 'Security Awareness']
   },
   {
     id: 'exp2',
-    role: 'Security Analyst',
-    company: 'CyberAlertNepal',
-    period: 'Feb 2025 - Nov 2025',
+    role: 'Cyber Security Analyst',
+    company: 'CyberAlert Nepal · Lalitpur',
+    period: 'May 2025 - Oct 2025',
     description: [
-      'Monitor and analyze security alerts and events to detect potential threats.',
-      'Contribute to incident response efforts and disaster recovery planning.',
-      'Apply best practices in network security to protect organizational assets.',
-      'Collaborate with cross-functional teams to ensure security compliance.'
+      'Monitored endpoint, firewall, Active Directory and application logs in Wazuh; wrote and tuned custom rules to cut false positives and mapped threat intelligence to MITRE ATT&CK.',
+      'Ran scoped, authorised vulnerability assessments across web applications, Linux/Windows servers and Active Directory; worked with engineers on fixes and verified closure by retesting (~70% closure rate).'
     ],
-    skills: ['SIEM', 'Incident Response', 'Network Security', 'Compliance']
+    skills: ['Wazuh', 'Alert Triage', 'MITRE ATT&CK', 'VAPT', 'Retesting']
+  },
+  {
+    id: 'exp3',
+    role: 'Teacher Assistant (Cloud & Security)',
+    company: 'ISMT College · Kathmandu',
+    period: 'Mar 2024 - Feb 2025',
+    description: [
+      'Guided 40+ computing students through secure AWS/Azure deployments (IAM, network segmentation, SSH keys).',
+      'Built isolated Active Directory labs with least-privilege Group Policy for hands-on teaching.'
+    ],
+    skills: ['AWS', 'Azure', 'IAM', 'Active Directory', 'GPO']
   }
 ];
 
@@ -78,53 +86,74 @@ export const CERTIFICATIONS: Certification[] = [
   { id: 'isc2-candidate', name: 'ISC2 Candidate', issuer: 'ISC2', date: 'Feb 2024', category: Category.SECURITY },
 ];
 
-export const TECH_STACK = [
-  { name: 'Python', level: 90 },
-  { name: 'Linux/Kali', level: 95 },
-  { name: 'JavaScript/TS', level: 85 },
-  { name: 'React', level: 80 },
-  { name: 'SIEM/SOC', level: 90 },
-  { name: 'AWS/Cloud', level: 75 },
-  { name: 'Git/GitHub', level: 88 },
-  { name: 'Digital Marketing', level: 65 },
+export const SKILL_GROUPS: SkillGroup[] = [
+  { group: 'SOC Monitoring & Triage', items: ['Alert Triage', 'Severity-Based Escalation', 'Incident Investigation', 'Timeline Reconstruction', 'IOC Scoping', 'MITRE ATT&CK'] },
+  { group: 'SIEM & Detection', items: ['Wazuh (custom decoders & rules)', 'Elastic / ELK', 'Splunk (SPL)', 'Microsoft Sentinel (KQL)', 'Sigma', 'Use-Case Tuning'] },
+  { group: 'Telemetry & Network', items: ['Sysmon', 'Windows Event Logs', 'Linux Auditd', 'Syslog', 'Firewall & AD Logs', 'Wireshark / PCAP'] },
+  { group: 'Validation & AppSec', items: ['Atomic Red Team', 'Burp Suite Pro', 'Semgrep', 'MobSF', 'Nmap', 'Metasploit', 'OpenVAS'] },
+  { group: 'Automation & Cloud', items: ['Python', 'Bash', 'TypeScript / React', 'SQL', 'Docker', 'Git', 'AWS', 'Azure', 'Windows Server / AD'] },
+  { group: 'Frameworks', items: ['NIST CSF', 'ISO/IEC 27001', 'CIS Controls', 'OWASP Top 10'] },
 ];
 
 export const PROJECTS: Project[] = [
   {
+    id: 'threat-emulation',
+    title: 'Enterprise Threat Emulation & Custom SIEM Detection Pipeline',
+    description: 'Emulated LSASS dumping (comsvcs.dll), malicious certutil downloads and reverse shells in a multi-VM lab, then wrote custom Wazuh XML rules on Sysmon (Event IDs 1 & 10) and Linux Auditd telemetry. Result: 100% detection of the emulated techniques with zero false positives over a 48-hour baseline.',
+    techStack: ['Wazuh', 'Sysmon', 'Linux Auditd', 'ELK Stack', 'MITRE ATT&CK'],
+    status: 'Completed',
+    category: 'Detection Engineering',
+    repoUrl: 'https://github.com/Pratikchandrathakur',
+    featured: true
+  },
+  {
+    id: 'kavach',
+    title: 'Kavach: Automated Security Scanner & Release Gate',
+    description: 'A reusable, Docker-based pipeline that runs SAST, dependency audits, mobile analysis and Burp Suite-driven DAST against web/PWA, Android and iOS builds before go-live. AI-assisted triage feeds a scan → triage → patch → verify → report cycle.',
+    techStack: ['Docker', 'Semgrep', 'ESLint Security', 'npm audit', 'MobSF', 'Burp Suite Pro'],
+    status: 'Completed',
+    category: 'Security Automation',
+    repoNote: 'Private repo · demo on request',
+    featured: true
+  },
+  {
+    id: 'sentinel-automator',
+    title: 'Sentinel-Automator & AuditBot: AI-Assisted SOC Platform',
+    description: 'An HMAC-verified webhook ingests live Wazuh JSON alerts into a tamper-evident audit trail. Role-based access for 6 SOC personas is enforced with route guards and PostgreSQL Row-Level Security.',
+    techStack: ['TypeScript', 'React 19', 'TanStack Start', 'Supabase', 'PostgreSQL RLS', 'Wazuh'],
+    status: 'In Development',
+    category: 'SOC Automation',
+    repoUrl: 'https://github.com/Pratikchandrathakur',
+    featured: true
+  },
+  {
+    id: 'ad-hardening',
+    title: 'Active Directory Hardening & Defensive Telemetry Lab',
+    description: 'Hardened domain controllers with Group Policy and centralised Windows event forwarding into ELK to detect Kerberoasting, AS-REP Roasting and Pass-the-Hash.',
+    techStack: ['Windows Server', 'Active Directory', 'Group Policy', 'ELK Stack'],
+    status: 'Completed',
+    category: 'Identity Threats',
+    repoUrl: 'https://github.com/Pratikchandrathakur',
+    featured: true
+  },
+  {
     id: 'ad-master-graph',
     title: 'AD Attack Graph: Visual Guide',
-    description: 'An interactive, tactical visualization of the Active Directory penetration testing lifecycle. Features a drill-down node system covering Enumeration, Exploitation, and Post-Compromise with embedded tools and commands. Serves as a live "cheat sheet" for red team engagements.',
-    techStack: ['React', 'Interactive UI', 'CyberSec Knowledge Base', 'Visual Guide'],
-    status: 'In Development',
-    repoUrl: 'https://github.com/Pratikchandrathakur',
-    demoUrl: '/ad-flowchart', // Internal routing handled in App.tsx
+    description: 'An interactive map of the Active Directory attack lifecycle (enumeration, exploitation, post-compromise) with the tools and commands at each step. Built as a reference for knowing what defenders need to detect.',
+    techStack: ['React', 'TypeScript', 'Active Directory', 'Red Team TTPs'],
+    status: 'Completed',
+    category: 'Interactive Demo',
+    demoUrl: '/ad-flowchart',
     featured: true
   },
   {
-    id: 'proj-1',
-    title: 'Live Threat Intelligence Dashboard',
-    description: 'A real-time React application that visualizes SSH brute force attacks globally. Parses raw server logs (/var/log/auth.log) via a Node.js watcher and streams attacker geolocation data to a 3D interactive map using WebSockets.',
-    techStack: ['React', 'Node.js', 'WebSockets', 'GeoIP', 'Three.js'],
-    status: 'In Development',
-    repoUrl: 'https://github.com/Pratikchandrathakur',
-    featured: true
-  },
-  {
-    id: 'proj-2',
-    title: 'AutoRecon-X: Automated Pentest Suite',
-    description: 'A Python-based CLI tool designed to automate the initial 15 minutes of a penetration test. Orchestrates Nmap scans, DNS enumeration, and Subdomain takeover checks into a single report, saving 40% of manual recon time.',
-    techStack: ['Python', 'Docker', 'Bash', 'Nmap', 'Security Automation'],
-    status: 'In Development',
-    repoUrl: 'https://github.com/Pratikchandrathakur',
-    featured: true
-  },
-  {
-    id: 'proj-3',
-    title: 'SecureCode Lab: OWASP Top 10',
-    description: 'An educational platform featuring interactive toggle switches between "Vulnerable" and "Secure" code implementations. Demonstrates SQL Injection, XSS, and CSRF mitigation strategies in real-time.',
-    techStack: ['Next.js', 'PostgreSQL', 'Express', 'JWT'],
-    status: 'Research Phase',
-    repoUrl: 'https://github.com/Pratikchandrathakur',
+    id: 'titan',
+    title: 'Project TITAN: On-Prem Security Knowledge Engine',
+    description: 'An offline retrieval engine indexing ~97,000 pages across 220 security references, answered by GPU-accelerated quantised local LLMs with zero external API exposure.',
+    techStack: ['Python', 'Ollama', 'Vector Indexing', 'Local LLMs'],
+    status: 'Completed',
+    category: 'Threat Research',
+    repoNote: 'Private repo',
     featured: true
   }
 ];

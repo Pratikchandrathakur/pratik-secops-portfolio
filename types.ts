@@ -39,5 +39,12 @@ export interface Project {
   repoUrl?: string;
   demoUrl?: string;
   status: 'Completed' | 'In Development' | 'Research Phase';
+  category?: string;
+  repoNote?: string;
   featured?: boolean;
+}
+
+export interface SkillGroup {
+  group: string;
+  items: string[];
 }

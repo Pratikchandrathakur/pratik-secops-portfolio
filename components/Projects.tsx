@@ -18,8 +18,7 @@ const Projects: React.FC<ProjectsProps> = ({ onLaunchApp }) => {
             Security Engineering & Research
           </h2>
           <p className="text-slate-400 max-w-2xl text-lg">
-            Bridging the gap between offensive security and secure software architecture. 
-            Currently developing tools that solve real-world SecOps challenges.
+            Detection pipelines, SOC automation and the labs I use to prove my rules actually fire.
           </p>
         </div>
 
@@ -92,7 +91,7 @@ const Projects: React.FC<ProjectsProps> = ({ onLaunchApp }) => {
                 }`}>
                   {project.status.toUpperCase()}
                 </span>
-                <span className="text-slate-600">git branch: main</span>
+                <span className="text-slate-500">{project.repoNote ?? project.category ?? ''}</span>
               </div>
             </div>
           ))}

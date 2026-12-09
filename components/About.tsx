@@ -1,17 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CommandPrompt, Terminal } from './Terminal';
-import { TECH_STACK } from '../constants';
+import { SKILL_GROUPS, CERTIFICATIONS } from '../constants';
+
+export const RESUME_URL = '/Pratik_Chandra_Thakur_Resume.pdf';
 
 const ABOUT_TEXT = (
   <div className="space-y-2 text-sm md:text-base leading-relaxed text-slate-300">
-    <p>Cybersecurity isn't just about firewalls; it's about understanding the code that powers the world.</p>
-    <p>With a background in <span className="text-primary-400">Full Stack Development</span> and a current role as a <span className="text-primary-400">Security Analyst</span>, I don't just find vulnerabilities — I understand how they were built and how to fix them.</p>
+    <p>I spend my days on the defensive side: watching alerts, triaging them, and tuning detections until the noise goes away and the real signal stays.</p>
+    <p>I'm <span className="text-primary-400">Security Solution Lead</span> at CyberAlert Nepal, with 1.5+ years of SOC and detection work in Wazuh, plus hands-on Elastic, Splunk and Sentinel. I test my own rules by attacking my lab first, and I build the tools I wish I had.</p>
     <br />
-    <p className="text-slate-400"># Current Objectives:</p>
+    <p className="text-slate-400"># Current focus:</p>
     <ul className="list-disc pl-5 space-y-1">
-      <li>Cloud Security Architecture</li>
-      <li>Advanced SOC Operations</li>
-      <li>Building Secure Digital Ecosystems</li>
+      <li>SIEM use cases &amp; false-positive reduction</li>
+      <li>Adversary emulation to prove detections work</li>
+      <li>Security automation (alert pipelines, release gates)</li>
     </ul>
   </div>
 );
@@ -20,26 +22,22 @@ const STATS_OUTPUT = (
   <div className="grid grid-cols-2 gap-4 mt-2">
     <div className="bg-slate-800/50 p-2 rounded border border-slate-700">
       <div className="text-xs text-slate-500">TRYHACKME RANK</div>
-      <div className="text-primary-400 font-bold">TOP 6%</div>
+      <div className="text-primary-400 font-bold">TOP 4%</div>
     </div>
     <div className="bg-slate-800/50 p-2 rounded border border-slate-700">
       <div className="text-xs text-slate-500">CERTIFICATIONS</div>
-      <div className="text-purple-400 font-bold">15+ EARNED</div>
+      <div className="text-purple-400 font-bold">{CERTIFICATIONS.length} EARNED</div>
     </div>
   </div>
 );
 
 const RESUME_OUTPUT = (
   <div className="space-y-2">
-    <div className="text-slate-400 italic">Reading binary data...</div>
     <div className="text-primary-400">
-      Successfully decoded 'Pratik_Chandra_Thakur_Resume.pdf'
+      Opening 'Pratik_Chandra_Thakur_Resume.pdf' in a new tab...
     </div>
-    <div className="text-slate-300 text-xs font-mono border border-slate-700 p-2 rounded bg-slate-900/50">
-      [PDF HEADER] %PDF-1.7<br/>
-      1 0 obj &lt;&lt; /Type /Catalog /Pages 2 0 R &gt;&gt; endobj<br/>
-      ...<br/>
-      <span className="text-primary-500">Opening file in external viewer...</span>
+    <div className="text-slate-400 text-xs">
+      Blocked by your browser? <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="text-primary-400 underline">Open it here</a>.
     </div>
   </div>
 );
@@ -105,14 +103,7 @@ const About: React.FC = () => {
   };
 
   const handleResumeAction = () => {
-    // Simulate download
-    setTimeout(() => {
-        const link = document.createElement('a');
-        link.href = '#';
-        link.download = 'Pratik_Chandra_Thakur_Resume.pdf';
-        // In a real scenario, this would trigger the download
-        alert("System Message: Downloading Pratik_Chandra_Thakur_Resume.pdf...");
-    }, 800);
+    window.open(RESUME_URL, '_blank', 'noopener,noreferrer');
     return RESUME_OUTPUT;
   };
 
@@ -323,21 +314,19 @@ const About: React.FC = () => {
           
           <div className="space-y-6">
             <p className="text-slate-400 text-lg">
-               I bring a defensive mindset backed by a builder's perspective. Certified by ISC2, Google, and Cisco.
+               The tools I use on the job and in my lab. ISC2 Certified in Cybersecurity, TCM Practical Ethical Hacking, First Class BSc (Hons) Computing.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-              {TECH_STACK.map((skill) => (
-                <div key={skill.name} className="group">
-                  <div className="flex justify-between mb-1">
-                    <span className="font-mono text-sm text-slate-300 group-hover:text-primary-400 transition-colors">{skill.name}</span>
-                    <span className="font-mono text-xs text-primary-500/50">{skill.level}%</span>
-                  </div>
-                  <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary-600 to-purple-600 transition-all duration-1000 ease-out group-hover:shadow-[0_0_10px_theme('colors.primary.500')]"
-                      style={{ width: `${skill.level}%` }}
-                    ></div>
+            <div className="space-y-5">
+              {SKILL_GROUPS.map((g) => (
+                <div key={g.group}>
+                  <h3 className="font-mono text-xs uppercase tracking-wider text-primary-500 mb-2">{g.group}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {g.items.map((item) => (
+                      <span key={item} className="px-2.5 py-1 text-xs font-mono text-slate-300 bg-slate-800/60 border border-slate-700 rounded hover:border-primary-500/50 hover:text-primary-400 transition-colors">
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </div>
               ))}

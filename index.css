@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Emerald Values */
+  --color-primary-400: 52 211 153;
+  --color-primary-500: 16 185 129;
+  --color-primary-600: 5 150 105;
+  --color-primary-900: 6 78 59;
+}
+body {
+  background-color: #020617;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.neon-border {
+  box-shadow: 0 0 5px theme('colors.primary.500'), 0 0 10px theme('colors.primary.500');
+}
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+.terminal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.primary.500');
+}
+::selection {
+  background: theme('colors.primary.500');
+  color: #000;
+}
