@@ -9,7 +9,7 @@ const CONFIG={
     linkedin:'https://www.linkedin.com/in/pratikchandrathakur/',
     cv:'assets/cv.pdf'
   },
-  roles:['SECURITY LEAD.','SOC ANALYST.','DETECTION ENG.','APPSEC BUILDER.'],
+  roles:['SECURITY LEAD.','SOC ANALYST.','DETECTION ENG.','APPSEC ENGINEER.'],
   domains:[
     {name:'Offensive Security',icon:'crosshair',desc:'Web and API penetration testing, recon and exploitation against my own and clients\' apps, mapped to the OWASP Top 10.',
      tools:[['Burp Suite Pro','burpsuite.svg'],['Nmap','nmap.png'],['Metasploit','metasploit.svg'],['OWASP ZAP','owasp.svg'],['sqlmap','sqlmap.svg'],['ffuf','ffuf.svg']],used:['kavach','sajilo-imon'],lvl:5},
