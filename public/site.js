@@ -12,17 +12,17 @@ const CONFIG={
   roles:['SECURITY LEAD.','SOC ANALYST.','DETECTION ENG.','APPSEC BUILDER.'],
   domains:[
     {name:'Offensive Security',icon:'crosshair',desc:'Web and API penetration testing, recon and exploitation against my own and clients\' apps, mapped to the OWASP Top 10.',
-     tools:[['Burp Suite Pro','BS','#ff6a33'],['Nmap','NM','#3fa9f5'],['Metasploit','MS','#7aa7ff'],['OWASP ZAP','ZP','#00b4f0'],['sqlmap','SQ','#c9d2ca'],['ffuf','FF','#39ff6e']],used:['kavach','sajilo-imon'],lvl:5},
+     tools:[['Burp Suite Pro','burpsuite.svg'],['Nmap','nmap.png'],['Metasploit','metasploit.svg'],['OWASP ZAP','owasp.svg'],['sqlmap','sqlmap.svg'],['ffuf','ffuf.svg']],used:['kavach','sajilo-imon'],lvl:5},
     {name:'SOC & Monitoring',icon:'activity',desc:'Log analysis, alert triage and incident investigation across endpoints and network telemetry.',
-     tools:[['Wazuh','WZ','#3b82f6'],['Splunk','SP','#65a637'],['Wireshark','WS','#1679a7'],['Sysmon','SY','#00a4ef'],['Elastic','EL','#fec514'],['Suricata','SU','#ef4444']],used:['prahari','auditbot'],lvl:4},
+     tools:[['Wazuh','wazuh.svg'],['Splunk','splunk.svg'],['Wireshark','wireshark.svg'],['Sysmon','sysmon.svg'],['Elastic','elastic.svg'],['Suricata','suricata.svg']],used:['prahari','auditbot'],lvl:4},
     {name:'AppSec & DevSecOps',icon:'shield',desc:'Security built into the pipeline: SAST, dependency audits, mobile scanning and release gates.',
-     tools:[['Semgrep','SG','#2ecc71'],['npm audit','NA','#cb3837'],['MobSF','MF','#4cc9f0'],['GitHub Actions','GA','#c9d2ca'],['Docker','DK','#2496ed'],['ESLint security','ES','#8b5cf6']],used:['kavach','auditbot'],lvl:5},
+     tools:[['Semgrep','semgrep.svg'],['npm audit','npm.svg'],['MobSF','mobsf.svg'],['GitHub Actions','githubactions.svg'],['Docker','docker.svg'],['ESLint security','eslint.svg']],used:['kavach','auditbot'],lvl:5},
     {name:'Forensics & Threat Hunting',icon:'search',desc:'Windows artefact analysis, process triage and memory forensics, practised hands-on rather than on slides.',
-     tools:[['Sysinternals','SI','#00a4ef'],['Volatility','VO','#ef4444'],['Autopsy','AU','#f59e0b'],['KAPE','KP','#39ff6e'],['YARA','YR','#eab308'],['PowerShell','PS','#5391fe']],used:['prahari'],lvl:4},
+     tools:[['Sysinternals','sysinternals.svg'],['Volatility','volatility.svg'],['Autopsy','autopsy.svg'],['KAPE','kape.svg'],['YARA','yara.svg'],['PowerShell','powershell.svg']],used:['prahari'],lvl:4},
     {name:'Web & App Development',icon:'code',desc:'Full-stack products that start secure: static sites to Next.js and Supabase apps, PWAs and store apps.',
-     tools:[['Next.js','NX','#c9d2ca'],['React','RE','#61dafb'],['Supabase','SB','#3ecf8e'],['Tailwind CSS','TW','#38bdf8'],['Python','PY','#ffd43b'],['PHP','PH','#8892bf']],used:['sajilo-imon','auditbot'],lvl:4},
+     tools:[['Next.js','nextjs.svg'],['React','react.svg'],['Supabase','supabase.svg'],['Tailwind CSS','tailwindcss.svg'],['Python','python.svg'],['PHP','php.svg']],used:['sajilo-imon','auditbot'],lvl:4},
     {name:'AI & Automation',icon:'cpu',desc:'Agentic workflows, local models and AI-assisted triage that take repetitive work off analysts.',
-     tools:[['Claude','CL','#d97757'],['Local LLMs','LL','#39ff6e'],['Python agents','PA','#ffd43b'],['n8n','N8','#ea4b71'],['Antigravity','AG','#7aa7ff'],['MCP','MC','#c9d2ca']],used:['opspilot','kavach'],lvl:3}
+     tools:[['Claude','claude.svg'],['Local LLMs','ollama.svg'],['Python agents','python.svg'],['n8n','n8n.svg'],['Antigravity','antigravity.svg'],['MCP','modelcontextprotocol.svg']],used:['opspilot','kavach'],lvl:3}
   ],
   experience:[
     {when:'Nov 2025 — Present',sub:'CyberAlert Nepal',role:'Security Solution Lead',org:'CyberAlert Nepal · Lalitpur',pts:['Author SOC SOPs covering threat modelling, detection hypothesis generation, rule validation and audit reporting','Quality-review security assessment reports and prioritise evidence-based remediation registers','Deliver security awareness briefings reaching 300+ participants on phishing defence and access control']},
@@ -109,7 +109,7 @@ const D=CONFIG.domains,PJ=CONFIG.projects;
 const nTools=D.reduce((a,d)=>a+d.tools.length,0);
 $('#skChips').innerHTML=[['stack',String(D.length).padStart(2,'0'),'Domains'],['shield',nTools+'+','Skills'],['code',String(PJ.length).padStart(2,'0'),'Projects']].map(([i,b,s])=>`<div class="schip">${I(i)}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
 $('#tabs').innerHTML=D.map((d,i)=>`<button class="tab" role="tab" id="tab${i}" aria-selected="false" data-i="${i}"><span>${I(d.icon)}${esc(d.name)}</span></button>`).join('');
-const mt=D.flatMap(d=>d.tools).map(([n,m,c])=>`<span class="mitem"><span class="mg" style="background:${c}">${m}</span>${esc(n)}</span>`).join('');
+const mt=D.flatMap(d=>d.tools).map(([n,ic])=>`<span class="mitem"><span class="mg"><img src="assets/icons/${ic}" alt="" loading="lazy"></span>${esc(n)}</span>`).join('');
 $('#mtrack').innerHTML=mt+mt;
 let dom=0;
 function setDomain(i,focus){dom=(i+D.length)%D.length;const d=D[dom];
@@ -120,7 +120,7 @@ function setDomain(i,focus){dom=(i+D.length)%D.length;const d=D[dom];
  setTimeout(()=>{
   $('#modPh').innerHTML=fbArt(d.icon,`assets/skills/domain-0${dom+1}.webp`)+`<img data-slot src="assets/skills/domain-0${dom+1}.webp" alt=""><div class="tag"><span>MODULE // 0${dom+1}</span><b>ACTIVE</b></div>`;slots($('#modPh'));
   mb.innerHTML=`<div class="mhead"><span class="k">DOMAIN 0${dom+1}</span><span class="lvl" aria-label="Depth ${d.lvl} of 6">${Array.from({length:6},(_,k)=>`<i class="${k<d.lvl?'f':''}"></i>`).join('')}</span></div><h4>${esc(d.name)}</h4><p>${esc(d.desc)}</p>
-  <div class="mcols"><div><h5>${I('layers')}Tools &amp; technologies</h5><div class="tools">${d.tools.map(([n,m,c])=>`<div class="tool"><span class="mg" style="background:${c}">${m}</span>${esc(n)}</div>`).join('')}</div></div>
+  <div class="mcols"><div><h5>${I('layers')}Tools &amp; technologies</h5><div class="tools">${d.tools.map(([n,ic])=>`<div class="tool"><span class="mg"><img src="assets/icons/${ic}" alt="" loading="lazy"></span>${esc(n)}</div>`).join('')}</div></div>
   <div><h5>${I('folder')}Used in projects</h5><div class="used">${d.used.map(id=>{const p=PJ.find(x=>x.id===id);return p?`<button data-go="${p.id}"><span class="fi">${I('folder')}</span><span><b>${esc(p.name)}</b><small>${esc(p.kicker.split('— ')[1]||'')}</small></span><span class="go">${I('arrowUR')}</span></button>`:''}).join('')}</div></div></div>`;
   mb.classList.remove('swap');
  },RM?0:220)}
@@ -186,10 +186,11 @@ function scramble(to){if(RM){roleEl.textContent=to;return}const from=roleEl.text
 setInterval(()=>{if(document.hidden)return;ri=(ri+1)%CONFIG.roles.length;scramble(CONFIG.roles[ri])},2800);
 
 /* ---------- hero glitch swap ---------- */
-const fr=$('#frame');
-function glitch(){if(RM)return;fr.classList.remove('glitch');void fr.offsetWidth;fr.classList.add('glitch');setTimeout(()=>fr.classList.toggle('alt-on'),180)}
-setInterval(()=>{if(document.hidden)return;glitch();setTimeout(glitch,2600)},7500);
-fr.addEventListener('mouseenter',glitch);
+const fr=$('#frame');let frHover=false;
+function glitch(force){if(RM){if(typeof force==='boolean')fr.classList.toggle('alt-on',force);return}fr.classList.remove('glitch');void fr.offsetWidth;fr.classList.add('glitch');setTimeout(()=>fr.classList.toggle('alt-on',typeof force==='boolean'?force:!fr.classList.contains('alt-on')),180)}
+setInterval(()=>{if(document.hidden||frHover)return;glitch(true);setTimeout(()=>{if(!frHover)glitch(false)},2600)},7500);
+fr.addEventListener('mouseenter',()=>{frHover=true;glitch(true)});
+fr.addEventListener('mouseleave',()=>{frHover=false;glitch(false)});
 
 /* ---------- globe ---------- */
 const LAND='000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002ff4fffee0000002000000000000000000033fcfffff000780000000c00000000000010bb00fffff80000000e002f8000000000003c0b4003fff00000006003fe80080008040007c6ff03ffe000000041dfffff7f80003ffffd45b781ff80003fe15ebfffffffffff0fffffffe3e1fc04003fd3fffffffffffff00fffffff51c1f00801f7fffffffffffffff03ffffffc0600600003e7ffffffffffffeb800607fffe07e0000003e3fffffffffff80c000801ffff8fe00000214fffffffffffe038004000ffffeff8000091fffffffffffff0300000007ffffffc00001ffffffffffffff0000000003fffff4400001ffffffffffffff0000000001fffffd000000fff5fffffffffe8000000003fffff0000001ebe0fffffffffc4000000003ffffe000000786f6fffffffff08000000001ffffc000000f029ffffffffe208000000001ffffc0000000f007ffffffff1300000000007fff00000007f003ffffffff0400000000005ffe0000000ffcebffffffff8000000000003fc10000000fffffefffffff8000000000000f810000003ffffdf1ffffff00000000000007800000003ffffdfe1ffffe80000000000003880000007ffffeff0fe7e000000000000003d81800003ffffefe07c7d000000000000000780100007fffff780701e0800000000000000e0000007fffffe00301f0c0000000000000002800007fffff9003007040000000000000017f00001ffffff000010000000000000000007f80000fbffff000808000000000000000007ff000001fffe00001860000000000000000fff000000fffc000008e0000000000000000fff400000fff800001ce8c00000000000000ffff80000fff0000004283c0000000000000ffffc00007ff0000002001e0000000000000ffffc00007ff00000002a0800000000000007fff800003ff0000000008000000000000003fff000007ff100000000c000000000000001fff000007ff300000007e400000000000000fff000007fe300000007fe00000000000000fff000007fc20000003fff00000000000000ffc000003fc60000007fff80000000000000ff0000003f800000003fff80000000000001ff0000001f800000003fff80000000000001fe0000001f000000003fff80000000000001fe0000001e00000000383f80000000000001f80000000000000000000f00000000000001f00000000000000000000000200000000003c00000000000000000000200440000000001c00000000000000000000000800000000003800000000000000000000001000000000003800000000000000000000000000000000003000000000000000000000000000000000001800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000200000000000c0000cc0c00000000000000060000000004fff1fffffffc0000000000001e000004ffffffe7ffffffffe000000400febf00003fffffffffffffffffe00003fffffff80007ffffffffffffffffff80003ffffffe880c7fffffffffffffffffff80007ffffffff800ffffffffffffffffffff0001fffffffffffffffffffffffffffffffff8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff';
@@ -253,7 +254,7 @@ $('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){a
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;add(v,'u');$('#chatIn').value='';const s=v.toLowerCase();
  const k=/project|kavach|audit|prahari|sajilo|ops/.test(s)?'projects':/skill|tool|stack|know/.test(s)?'skills':/mail|contact|reach|hire|whatsapp|linkedin/.test(s)?'contact':/cv|resume/.test(s)?'cv':/who|what|build|do you/.test(s)?'build':null;
  k?answer(k):setTimeout(()=>add('I only know about Pratik\'s work. Try: projects, skills, contact or CV.','b'),350)});
-const openChat=o=>{chat.classList.toggle('open',o);$('#botBtn').setAttribute('aria-expanded',o);if(o){bot.classList.remove('away');if(!msgs.children.length)add(A.hi[0],'b');setTimeout(()=>$('#chatIn').focus({preventScroll:true}),200)}};
+const openChat=o=>{chat.classList.toggle('open',o);bot.classList.toggle('chat-open',o);$('#botBtn').setAttribute('aria-expanded',o);if(o){bot.classList.remove('away');if(!msgs.children.length)add(A.hi[0],'b');setTimeout(()=>$('#chatIn').focus({preventScroll:true}),200)}};
 $('#botBtn').onclick=()=>openChat(!chat.classList.contains('open'));
 $('#chatX').onclick=()=>openChat(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false)});
