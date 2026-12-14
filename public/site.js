@@ -234,11 +234,16 @@ if(FINE&&!RM){
 }
 
 /* ---------- mascot ---------- */
-const bot=$('#bot'),eyes=$('#eyes'),chat=$('#chat'),msgs=$('#msgs');
-addEventListener('pointermove',e=>{const r=bot.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;eyes.style.transform=`translate(${dx/d*4}px,${dy/d*3}px)`},{passive:true});
+const bot=$('#bot'),botBtn=$('#botBtn'),botSvg=botBtn.querySelector('svg'),eyes=$('#eyes'),chat=$('#chat'),msgs=$('#msgs');
+let dragState=null,dizzyTimer=0,happyTimer=0;
+addEventListener('pointermove',e=>{
+ if(dragState)return;
+ const r=bot.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
+ eyes.style.transform=`translate(${dx/d*4}px,${dy/d*3}px)`;
+},{passive:true});
 const say=(t,ms=2600)=>{$('#tip').textContent=t;bot.classList.add('say');clearTimeout(say.t);say.t=setTimeout(()=>bot.classList.remove('say'),ms)};
-setTimeout(()=>say('Need a hand? Click me'),2500);
-new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&!chat.classList.contains('open');bot.classList.toggle('away',on);if(on)say("Let's talk!",3000)}),{threshold:.45}).observe($('#contact'));
+setTimeout(()=>say('Need a hand? Click or drag me'),2500);
+new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&!chat.classList.contains('open')&&!dragState;bot.classList.toggle('away',on);if(on)say("Let's talk!",3000)}),{threshold:.45}).observe($('#contact'));
 const add=(t,who)=>{const m=document.createElement('div');m.className='m '+who;m.textContent=t;msgs.append(m);msgs.scrollTop=msgs.scrollHeight};
 const A={
  hi:['Hi, I\'m BIT, Pratik\'s assistant. Ask me what he builds, his skills, or how to reach him.'],
@@ -254,8 +259,59 @@ $('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){a
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;add(v,'u');$('#chatIn').value='';const s=v.toLowerCase();
  const k=/project|kavach|audit|prahari|sajilo|ops/.test(s)?'projects':/skill|tool|stack|know/.test(s)?'skills':/mail|contact|reach|hire|whatsapp|linkedin/.test(s)?'contact':/cv|resume/.test(s)?'cv':/who|what|build|do you/.test(s)?'build':null;
  k?answer(k):setTimeout(()=>add('I only know about Pratik\'s work. Try: projects, skills, contact or CV.','b'),350)});
-const openChat=o=>{chat.classList.toggle('open',o);bot.classList.toggle('chat-open',o);$('#botBtn').setAttribute('aria-expanded',o);if(o){bot.classList.remove('away');if(!msgs.children.length)add(A.hi[0],'b');setTimeout(()=>$('#chatIn').focus({preventScroll:true}),200)}};
-$('#botBtn').onclick=()=>openChat(!chat.classList.contains('open'));
+const openChat=o=>{chat.classList.toggle('open',o);bot.classList.toggle('chat-open',o);botBtn.setAttribute('aria-expanded',o);if(o){bot.classList.remove('away');if(!msgs.children.length)add(A.hi[0],'b');setTimeout(()=>$('#chatIn').focus({preventScroll:true}),200)}};
+const triggerClick=()=>{
+ const opening=!chat.classList.contains('open');
+ if(opening){
+  clearTimeout(happyTimer);
+  bot.classList.remove('dizzy');
+  bot.classList.add('happy');
+  say('Beep! ^_^',900);
+  happyTimer=setTimeout(()=>{bot.classList.remove('happy');openChat(true)},260);
+ }else{
+  openChat(false);
+ }
+};
+botBtn.addEventListener('pointerdown',e=>{
+ if(e.button&&e.button!==0)return;
+ const r=bot.getBoundingClientRect();
+ dragState={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ox:r.left,oy:r.top,w:r.width,h:r.height,moved:false};
+ botBtn.setPointerCapture(e.pointerId);
+});
+botBtn.addEventListener('pointermove',e=>{
+ if(!dragState||e.pointerId!==dragState.id)return;
+ const dx=e.clientX-dragState.sx,dy=e.clientY-dragState.sy;
+ if(!dragState.moved&&Math.hypot(dx,dy)>=6){
+  dragState.moved=true;
+  clearTimeout(dizzyTimer);
+  bot.classList.add('dragging','dizzy');
+  bot.classList.remove('away','happy');
+  say('Whoa… dizzy!',1600);
+ }
+ if(!dragState.moved)return;
+ const nx=Math.max(10,Math.min(innerWidth-dragState.w-10,dragState.ox+dx));
+ const ny=Math.max(10,Math.min(innerHeight-dragState.h-10,dragState.oy+dy));
+ bot.style.left=nx+'px';bot.style.top=ny+'px';bot.style.right='auto';bot.style.bottom='auto';
+ const vx=e.clientX-dragState.lx;dragState.lx=e.clientX;
+ const tilt=Math.max(-22,Math.min(22,vx*1.4));
+ botSvg.style.transform=`rotate(${tilt}deg)`;
+});
+const endDrag=e=>{
+ if(!dragState||e.pointerId!==dragState.id)return;
+ const wasMoved=dragState.moved;
+ dragState=null;
+ bot.classList.remove('dragging');
+ botSvg.style.transform='';
+ if(wasMoved){
+  clearTimeout(dizzyTimer);
+  dizzyTimer=setTimeout(()=>bot.classList.remove('dizzy'),950);
+ }else{
+  triggerClick();
+ }
+};
+botBtn.addEventListener('pointerup',endDrag);
+botBtn.addEventListener('pointercancel',endDrag);
+botBtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();triggerClick()}});
 $('#chatX').onclick=()=>openChat(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')openChat(false)});
 }
