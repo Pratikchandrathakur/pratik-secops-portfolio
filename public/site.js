@@ -235,7 +235,22 @@ if(FINE&&!RM){
 
 /* ---------- mascot ---------- */
 const bot=$('#bot'),botBtn=$('#botBtn'),botSvg=botBtn.querySelector('svg'),eyes=$('#eyes'),chat=$('#chat'),msgs=$('#msgs');
-let dragState=null,dizzyTimer=0,happyTimer=0;
+let dragState=null,dizzyTimer=0,happyTimer=0,botTilt=0,botTiltVel=0,botTargetTilt=0,botRaf=0;
+const tickBot=()=>{
+ const force=(botTargetTilt-botTilt)*0.18;
+ botTiltVel=(botTiltVel+force)*0.76;
+ botTilt+=botTiltVel;
+ const wob=bot.classList.contains('dizzy')&&!dragState?Math.sin(performance.now()*.012)*4:0;
+ const ang=botTilt+wob;
+ if(dragState||bot.classList.contains('dizzy')||Math.abs(ang)>0.08||Math.abs(botTiltVel)>0.05){
+  botSvg.style.transform=`rotate(${ang.toFixed(2)}deg)`;
+  botRaf=requestAnimationFrame(tickBot);
+ }else{
+  botSvg.style.transform='';
+  botRaf=0;
+ }
+};
+const kickBot=()=>{if(!botRaf)botRaf=requestAnimationFrame(tickBot)};
 addEventListener('pointermove',e=>{
  if(dragState)return;
  const r=bot.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
@@ -267,7 +282,7 @@ const triggerClick=()=>{
   bot.classList.remove('dizzy');
   bot.classList.add('happy');
   say('Beep! ^_^',900);
-  happyTimer=setTimeout(()=>{bot.classList.remove('happy');openChat(true)},260);
+  happyTimer=setTimeout(()=>{bot.classList.remove('happy');openChat(true)},280);
  }else{
   openChat(false);
  }
@@ -275,36 +290,37 @@ const triggerClick=()=>{
 botBtn.addEventListener('pointerdown',e=>{
  if(e.button&&e.button!==0)return;
  const r=bot.getBoundingClientRect();
- dragState={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ox:r.left,oy:r.top,w:r.width,h:r.height,moved:false};
+ dragState={id:e.pointerId,sx:e.clientX,lx:e.clientX,ox:r.left,w:r.width,moved:false};
  botBtn.setPointerCapture(e.pointerId);
 });
 botBtn.addEventListener('pointermove',e=>{
  if(!dragState||e.pointerId!==dragState.id)return;
- const dx=e.clientX-dragState.sx,dy=e.clientY-dragState.sy;
- if(!dragState.moved&&Math.hypot(dx,dy)>=6){
+ const dx=e.clientX-dragState.sx;
+ if(!dragState.moved&&Math.abs(dx)>=6){
   dragState.moved=true;
   clearTimeout(dizzyTimer);
   bot.classList.add('dragging','dizzy');
   bot.classList.remove('away','happy');
   say('Whoa… dizzy!',1600);
+  kickBot();
  }
  if(!dragState.moved)return;
- const nx=Math.max(10,Math.min(innerWidth-dragState.w-10,dragState.ox+dx));
- const ny=Math.max(10,Math.min(innerHeight-dragState.h-10,dragState.oy+dy));
- bot.style.left=nx+'px';bot.style.top=ny+'px';bot.style.right='auto';bot.style.bottom='auto';
+ const nx=Math.max(12,Math.min(innerWidth-dragState.w-12,dragState.ox+dx));
+ bot.style.left=nx+'px';bot.style.right='auto';
  const vx=e.clientX-dragState.lx;dragState.lx=e.clientX;
- const tilt=Math.max(-22,Math.min(22,vx*1.4));
- botSvg.style.transform=`rotate(${tilt}deg)`;
+ botTargetTilt=Math.max(-18,Math.min(18,vx*1.1));
+ kickBot();
 });
 const endDrag=e=>{
  if(!dragState||e.pointerId!==dragState.id)return;
  const wasMoved=dragState.moved;
  dragState=null;
+ botTargetTilt=0;
  bot.classList.remove('dragging');
- botSvg.style.transform='';
  if(wasMoved){
   clearTimeout(dizzyTimer);
-  dizzyTimer=setTimeout(()=>bot.classList.remove('dizzy'),950);
+  kickBot();
+  dizzyTimer=setTimeout(()=>{bot.classList.remove('dizzy');kickBot()},900);
  }else{
   triggerClick();
  }
