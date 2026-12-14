@@ -4,7 +4,7 @@
    ===================================================================== */
 const CONFIG={
   links:{
-    email:'pratikchandrathakur@gmail.com',
+    email:'pratikstack.contact@gmail.com',
     github:'https://github.com/Pratikchandrathakur',
     linkedin:'https://www.linkedin.com/in/pratikchandrathakur/',
     cv:'assets/cv.pdf'
